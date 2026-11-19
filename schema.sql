@@ -88,3 +88,21 @@ CREATE TABLE "installment_transactions"(
     PRIMARY KEY("id"),
     FOREIGN KEY("account_id") REFERENCES "accounts"("id")
 );
+
+
+-- a table representing the cash sales of products bought by customers(no installment-account required)
+
+CREATE TABLE "cash_sales"(
+    "id" INTEGER,
+    "customer_id" INTEGER,
+    "product_id" INTEGER,
+    "unit_id" INTEGER,
+    "price" INTEGER NOT NULL CHECK("price" > 0),
+    "datetime" TEXT NOT NULL DEFAULT CURRENT_DATE,
+    "receiver" TEXT NOT NULL,
+    PRIMARY KEY("id"),
+    FOREIGN KEY("customer_id") REFERENCES "people"("id"),
+    FOREIGN KEY("product_id") REFERENCES "products"("id"),
+    FOREIGN KEY("unit_id") REFERENCES "unit"("id")
+);
+
