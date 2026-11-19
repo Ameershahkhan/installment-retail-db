@@ -75,3 +75,16 @@ CREATE TABLE "installment_sales"(
     FOREIGN KEY("product_id") REFERENCES "products"("id"),
     FOREIGN KEY("unit_id") REFERENCES "unit"("id")
 );
+
+
+-- a table representing monthly installment transactions of an account
+
+CREATE TABLE "installment_transactions"(
+    "id" INTEGER,
+    "account_id" INTEGER,
+    "amount" INTEGER NOT NULL CHECK("amount" > 0),
+    "datetime" TEXT DEFAULT CURRENT_TIMESTAMP,
+    "receiver" TEXT NOT NULL,
+    PRIMARY KEY("id"),
+    FOREIGN KEY("account_id") REFERENCES "accounts"("id")
+);
