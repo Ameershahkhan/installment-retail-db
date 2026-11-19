@@ -12,14 +12,19 @@ CREATE TABLE "people" (
     PRIMARY KEY("id")
 );
 
--- A junction table representing guarantors giving guarantee of customers
+-- a table representing customer's(people) accounts
 
-CREATE TABLE "guarantees"(
-    "guarantor_id" INTEGER,
+CREATE TABLE "accounts"(
+    "id" INTEGER,
     "customer_id" INTEGER,
-    PRIMARY KEY("guarantor_id", "customer_id"),
-    FOREIGN KEY("guarantor_id") REFERENCES "guarantors"("id"),
-    FOREIGN KEY("customer_id") REFERENCES "customers"("id"),
+    "datetime" TEXT NOT NULL DEFAULT CURRENT_DATE,
+    "installment_date" TEXT NOT NULL,
+    "advance_payment" INTEGER CHECK("advance_payment" >= 0),
+    "monthly_installment" INTEGER CHECK("monthly_installment" >= 0),
+    PRIMARY KEY("id"),
+    FOREIGN KEY("customer_id") REFERENCES "people"("id")
 );
+
+
 
 
