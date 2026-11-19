@@ -26,7 +26,7 @@ CREATE TABLE "accounts"(
 );
 
 
--- a table representing the guarantees relation between guarantors(people) and customer's("people") accounts
+-- a junction table representing the guarantees relation between guarantors(people) and customer's("people") accounts
 
 CREATE TABLE "guarantees"(
     "guarantor_id" INTEGER,
@@ -61,3 +61,17 @@ CREATE TABLE "unit"(
 );
 
 
+-- a junction table representing the products bought by a specific account on installments i.e. installment_sales
+
+CREATE TABLE "installment_sales"(
+    "id" INTEGER,
+    "account_id" INTEGER,
+    "product_id" INTEGER,
+    "unit_id" INTEGER,
+    "price" INTEGER NOT NULL CHECK("price" >= 0),
+    "status" TEXT NOT NULL,
+    PRIMARY KEY("id"),
+    FOREIGN KEY("account_id") REFERENCES "accounts"("id"),
+    FOREIGN KEY("product_id") REFERENCES "products"("id"),
+    FOREIGN KEY("unit_id") REFERENCES "unit"("id")
+);
