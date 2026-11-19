@@ -90,7 +90,7 @@ CREATE TABLE "installment_transactions"(
 );
 
 
--- a table representing the cash sales of products bought by customers(no installment-account required)
+-- a table representing the cash sales of products bought by customers(no installment-account required for cash sales)
 
 CREATE TABLE "cash_sales"(
     "id" INTEGER,
@@ -105,4 +105,16 @@ CREATE TABLE "cash_sales"(
     FOREIGN KEY("product_id") REFERENCES "products"("id"),
     FOREIGN KEY("unit_id") REFERENCES "unit"("id")
 );
+
+
+
+-- A trigger for verifying guarantee validity (raise error if customer tries to guarantee their own account)
+CREATE TRIGGER "verify_guarantee" 
+BEFORE INSERT ON "guarantees"
+FOR EACH ROW
+BEGIN 
+    SELECT RAISE(FAIL, "guarantee fails: customer can't guarantee his own account")
+    FROM "accounts" 
+    WHERE "accounts"."id" = NEW."account_id" AND "accounts"."customer_id" = NEW."guarantor_id";
+END;
 
