@@ -26,5 +26,14 @@ CREATE TABLE "accounts"(
 );
 
 
+-- a table representing the guarantees relation between guarantors(people) and customer's("people") accounts
+
+CREATE TABLE "guarantees"(
+    "guarantor_id" INTEGER,
+    "account_id" INTEGER,
+    PRIMARY("guarantor_id", "account_id"),
+    FOREIGN KEY("guarantor_id") REFERENCES "people"("id"),
+    FOREIGN KEY("account_id") REFERENCES "accounts"("id")
+);
 
 
