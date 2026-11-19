@@ -118,3 +118,15 @@ BEGIN
     WHERE "accounts"."id" = NEW."account_id" AND "accounts"."customer_id" = NEW."guarantor_id";
 END;
 
+
+-- Validates product sales; raises an error if a product with the same serial number already has an "on-installment" status.
+
+CREATE TRIGGER "verify_product_sale"
+BEFORE INSERT ON "installment_sales"
+FOR EACH ROW 
+WHEN "status" = 'on-installment' AND "unit_id" IS NOT NULL
+BEGIN
+    SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
+    FROM "installment_sales"
+    WHERE "unit_id" = NEW."unit_id" AND NEW."status" = 'on-installment';
+END;
