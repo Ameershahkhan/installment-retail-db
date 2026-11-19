@@ -37,3 +37,15 @@ CREATE TABLE "guarantees"(
 );
 
 
+-- a table representing the generic info about products
+
+CREATE TABLE "products" (
+    "id" INTEGER,
+    "title" TEXT NOT NULL,
+    "description" TEXT,
+    "model_number" TEXT NOT NULL,
+    PRIMARY KEY("id")
+);
+
+
+
