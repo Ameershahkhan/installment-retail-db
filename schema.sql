@@ -47,5 +47,17 @@ CREATE TABLE "products" (
     PRIMARY KEY("id")
 );
 
+-- a table representing the unique info of serialized items such as bikes, mobiles
+
+CREATE TABLE "unit"(
+    "id" INTEGER,
+    "product_id" INTEGER,
+    "engine_number" TEXT,
+    "chassis_number" TEXT,
+    "imei_1" TEXT,
+    "imei_2" TEXT,
+    PRIMARY KEY("id"),
+    FOREIGN KEY("product_id") REFERENCES "products"("id")
+);
 
 
