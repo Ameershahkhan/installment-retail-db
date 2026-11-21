@@ -143,9 +143,6 @@ CREATE INDEX "search_people_by_last_name" ON "people" ("last_name");
 CREATE INDEX "search_account_by_customer_id" ON "accounts" ("customer_id");
 
 -- create index on the guarantees table guarantor_id and 
-CREATE INDEX "search_product_by_title" ON "products" ("title");
-
-account_id
 
 CREATE INDEX "search_guarantee_by_guarantor_id" ON "guarantees" ("guarantor_id");
 CREATE INDEX "search_guarantee_by_account_id" ON "guarantees" ("account_id");
@@ -157,3 +154,8 @@ CREATE INDEX "search_unit_by_product_id" ON "unit" ("product_id");
 
 -- create an index on the transactions table
 CREATE INDEX "search_transactions_by_datetime" ON "installment_transactions" ("datetime");
+CREATE INDEX "search_transactions_by_account_id" ON "installment_transactions" ("account_id");
+
+-- create indexes on the cash_sales table
+
+CREATE INDEX "search_cash_sales_by_customer_id" ON "cash_sales" ("customer_id");
