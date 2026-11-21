@@ -31,7 +31,7 @@ CREATE TABLE "accounts"(
 CREATE TABLE "guarantees"(
     "guarantor_id" INTEGER,
     "account_id" INTEGER,
-    PRIMARY("guarantor_id", "account_id"),
+    PRIMARY KEY("guarantor_id", "account_id"),
     FOREIGN KEY("guarantor_id") REFERENCES "people"("id"),
     FOREIGN KEY("account_id") REFERENCES "accounts"("id")
 );
@@ -43,6 +43,7 @@ CREATE TABLE "products" (
     "id" INTEGER,
     "title" TEXT NOT NULL,
     "description" TEXT,
+    "brand" TEXT NOT NULL,
     "model_number" TEXT NOT NULL,
     PRIMARY KEY("id")
 );
