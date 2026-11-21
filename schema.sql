@@ -133,7 +133,12 @@ BEGIN
 END;
 
 
--- create an index on the people table first_name and last_name columns
+-- create indexes on the people table first_name and last_name columns
 
 CREATE INDEX "search_people_by_first_name" ON "people" ("first_name");
 CREATE INDEX "search_people_by_last_name" ON "people" ("last_name");
+
+-- create indexes on the accounts table
+
+CREATE INDEX "search_account_by_customer_id" ON "accounts"("customer_id");
+
