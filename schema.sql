@@ -131,3 +131,9 @@ BEGIN
     FROM "installment_sales"
     WHERE "unit_id" = NEW."unit_id" AND NEW."status" = 'on-installment';
 END;
+
+
+-- create an index on the people table first_name and last_name columns
+
+CREATE INDEX "search_people_by_first_name" ON "people" ("first_name");
+CREATE INDEX "search_people_by_last_name" ON "people" ("last_name");
