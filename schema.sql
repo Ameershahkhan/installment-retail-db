@@ -159,3 +159,7 @@ CREATE INDEX "search_transactions_by_account_id" ON "installment_transactions" (
 -- create indexes on the cash_sales table
 
 CREATE INDEX "search_cash_sales_by_customer_id" ON "cash_sales" ("customer_id");
+
+-- create an index on the installment_sales table
+
+CREATE INDEX "search_installment_sales_by_account_id" ON "installment_sales" ("accounts_id");
