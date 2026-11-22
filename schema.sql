@@ -126,11 +126,22 @@ END;
 CREATE TRIGGER "verify_product_sale"
 BEFORE INSERT ON "installment_sales"
 FOR EACH ROW 
-WHEN "status" = 'on-installment' AND "unit_id" IS NOT NULL
+WHEN NEW."status" = 'on-installment' AND NEW."unit_id" IS NOT NULL
 BEGIN
     SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
     FROM "installment_sales"
     WHERE "unit_id" = NEW."unit_id" AND NEW."status" = 'on-installment';
+END;
+
+-- validates product sales; raises an error if a product with the same serial number already has an "on-installment" status when updated from "repossessed" status
+
+CREATE TRIGGER "verify_product_sales_when_updated" 
+BEFORE UPDATE ON "installment_sales"
+FOR EACH ROW
+BEGIN 
+    SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
+    FROM "installment_sales"
+    WHERE unit_id = NEW."unit_id" AND NEW."status" = 'on-installment';
 END;
 
 
@@ -163,4 +174,4 @@ CREATE INDEX "search_cash_sales_by_customer_id" ON "cash_sales" ("customer_id");
 
 -- create an index on the installment_sales table
 
-CREATE INDEX "search_installment_sales_by_account_id" ON "installment_sales" ("accounts_id");
+CREATE INDEX "search_installment_sales_by_account_id" ON "installment_sales" ("account_id");
