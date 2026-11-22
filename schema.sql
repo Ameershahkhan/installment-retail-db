@@ -142,7 +142,7 @@ WHEN NEW."status" = 'on-installment' AND "unit_id" IS NOT NULL
 BEGIN 
     SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
     FROM "installment_sales"
-    WHERE "status" = NEW."status";
+    WHERE "unit_id" = "unit_id" AND "status" = NEW."status";
 END;
 
 
