@@ -130,7 +130,7 @@ WHEN NEW."status" = 'on-installment' AND NEW."unit_id" IS NOT NULL
 BEGIN
     SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
     FROM "installment_sales"
-    WHERE "unit_id" = NEW."unit_id" AND NEW."status" = 'on-installment';
+    WHERE "unit_id" = NEW."unit_id" AND "status" = NEW."status";
 END;
 
 -- validates product sales; raises an error if a product with the same serial number already has an "on-installment" status when updated from "repossessed" status
@@ -156,7 +156,6 @@ CREATE INDEX "search_account_by_customer_id" ON "accounts" ("customer_id");
 
 -- create index on the guarantees table guarantor_id and 
 
-CREATE INDEX "search_guarantee_by_guarantor_id" ON "guarantees" ("guarantor_id");
 CREATE INDEX "search_guarantee_by_account_id" ON "guarantees" ("account_id");
 
 -- create an index on the product's table and on the unit table
