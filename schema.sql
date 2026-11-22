@@ -8,7 +8,7 @@ CREATE TABLE "people" (
     "cnic" TEXT, 
     "phone_number" TEXT NOT NULL,
     -- This will be optional
-    "phone_number_2" TEXT NOT NULL,
+    "phone_number_2" TEXT,
     PRIMARY KEY("id")
 );
 
