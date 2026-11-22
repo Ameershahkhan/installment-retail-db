@@ -53,10 +53,10 @@ CREATE TABLE "products" (
 CREATE TABLE "unit"(
     "id" INTEGER,
     "product_id" INTEGER,
-    "engine_number" TEXT,
-    "chassis_number" TEXT,
-    "imei_1" TEXT,
-    "imei_2" TEXT,
+    "engine_number" TEXT UNIQUE,
+    "chassis_number" TEXT UNIQUE,
+    "imei_1" TEXT UNIQUE,
+    "imei_2" TEXT UNIQUE,
     PRIMARY KEY("id"),
     FOREIGN KEY("product_id") REFERENCES "products"("id")
 );
