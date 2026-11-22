@@ -69,7 +69,7 @@ CREATE TABLE "installment_sales"(
     "account_id" INTEGER,
     "product_id" INTEGER,
     "unit_id" INTEGER,
-    "price" INTEGER NOT NULL CHECK("price" >= 0),
+    "price" INTEGER NOT NULL CHECK("price" > 0),
     "status" TEXT NOT NULL,
     PRIMARY KEY("id"),
     FOREIGN KEY("account_id") REFERENCES "accounts"("id"),
@@ -138,10 +138,11 @@ END;
 CREATE TRIGGER "verify_product_sales_when_updated" 
 BEFORE UPDATE ON "installment_sales"
 FOR EACH ROW
+WHEN NEW."status" = 'on-installment' AND "unit_id" IS NOT NULL
 BEGIN 
     SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
     FROM "installment_sales"
-    WHERE unit_id = NEW."unit_id" AND NEW."status" = 'on-installment';
+    WHERE "status" = NEW."status";
 END;
 
 
