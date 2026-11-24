@@ -84,7 +84,7 @@ CREATE TABLE "installment_transactions"(
     "id" INTEGER,
     "account_id" INTEGER,
     "amount" INTEGER NOT NULL CHECK("amount" > 0),
-    "datetime" TEXT DEFAULT CURRENT_TIMESTAMP,
+    "datetime" TEXT DEFAULT CURRENT_DATE,
     "receiver" TEXT NOT NULL,
     PRIMARY KEY("id"),
     FOREIGN KEY("account_id") REFERENCES "accounts"("id")
