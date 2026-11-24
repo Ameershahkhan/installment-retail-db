@@ -138,11 +138,11 @@ END;
 CREATE TRIGGER "verify_product_sales_when_updated" 
 BEFORE UPDATE ON "installment_sales"
 FOR EACH ROW
-WHEN NEW."status" = 'on-installment' AND "unit_id" IS NOT NULL
+WHEN NEW."status" = 'on-installment' AND NEW."unit_id" IS NOT NULL
 BEGIN 
     SELECT RAISE(FAIL, "sale fails: product is already 'on-installment'")
     FROM "installment_sales"
-    WHERE "unit_id" = "unit_id" AND "status" = NEW."status";
+    WHERE "unit_id" = NEW."unit_id" AND "status" = NEW."status";
 END;
 
 
