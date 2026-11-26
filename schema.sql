@@ -101,7 +101,7 @@ CREATE TABLE "cash_sales"(
     "price" INTEGER NOT NULL CHECK("price" > 0),
     "datetime" TEXT NOT NULL DEFAULT CURRENT_DATE,
     "receiver" TEXT NOT NULL,
-    "status" TEXT NOT NULL (CHECK "status" IN ('paid-off', 'returned')),
+    "status" TEXT NOT NULL CHECK ("status" IN ('paid-off', 'returned')),
     PRIMARY KEY("id"), 
     FOREIGN KEY("customer_id") REFERENCES "people"("id"),
     FOREIGN KEY("product_id") REFERENCES "products"("id"),
