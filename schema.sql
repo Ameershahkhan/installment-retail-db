@@ -184,7 +184,7 @@ CREATE INDEX "search_installment_sales_by_account_id" ON "installment_sales" ("a
  */
 
 
-CREATE VIEW "view_customer_summary" As
+CREATE VIEW "view_customer_summary" AS
 SELECT "people"."first_name", "people"."last_name", "people"."address","people"."phone_number", "accounts"."id" AS "customer_account_id",
     "accounts"."datetime", "accounts"."advance_payment", "accounts"."monthly_installment", "guarantees"."guarantor_id", "products"."title", "products"."brand", "products"."model_number",
     "installment_sales"."unit_id", "installment_sales"."price", "installment_sales"."status"
@@ -195,3 +195,17 @@ JOIN "installment_sales" ON "installment_sales"."account_id" = "accounts"."id"
 JOIN "products" ON "installment_sales"."product_id" = "products"."id"
 ORDER BY "accounts"."datetime" DESC;
 
+
+/*
+ * View: view_daily_transactions_logs
+ * Purpose: Provides a unified, simplified view of customer installment transactions data across multiple tables 
+ *          to prevent repetitive joins and subqueries.
+ */
+
+CREATE VIEW "view_daily_transaction_logs" AS 
+SELECT "people"."first_name", "people"."last_name", "people"."address", "installment_transactions"."account_id", "installment_transactions"."amount",
+    "installment_transactions"."datetime", "installment_transactions"."receiver"
+FROM "people"
+JOIN "accounts" ON "people"."id" = "accounts"."customer_id"
+JOIN "installment_transactions" ON "installment_transactions"."account_id"  = "accounts"."id"
+ORDER BY "installment_transactions"."datetime" DESC;
