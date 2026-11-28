@@ -145,6 +145,18 @@ BEGIN
     WHERE "unit_id" = NEW."unit_id" AND "status" = NEW."status";
 END;
 
+-- Create an automatic transaction when an advance payment is received.
+
+CREATE TRIGGER "advance_payment_transactions" 
+AFTER INSERT ON "accounts"
+FOR EACH ROW 
+WHEN NEW."advance_payment" IS NOT NULL AND NEW."advance_payment" > 0
+BEGIN
+    INSERT INTO "installment_transactions" ("account_id", "amount", "receiver")
+    VALUES
+    (NEW."id", NEW."advance_payment", "Ali shah");
+END;
+
 
 -- create indexes on the people table first_name and last_name columns
 
