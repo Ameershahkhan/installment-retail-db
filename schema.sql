@@ -221,3 +221,22 @@ FROM "people"
 JOIN "accounts" ON "people"."id" = "accounts"."customer_id"
 JOIN "installment_transactions" ON "installment_transactions"."account_id"  = "accounts"."id"
 ORDER BY "installment_transactions"."datetime" DESC;
+
+
+
+
+/*
+ * View: view_cash_sales_summary
+ * Purpose: Provides a unified, simplified view of customer cash sales data across multiple tables 
+ *          to prevent repetitive joins and subqueries.
+ */
+
+
+CREATE VIEW "view_cash_sales_summary" AS 
+SELECT "people"."first_name", "people"."last_name", "people"."address",
+    "products"."title", "products"."brand", "products"."model_number","cash_sales"."price", "cash_sales"."datetime",
+    "cash_sales"."status", "cash_sales"."datetime", "cash_sales"."unit_id"
+FROM "people"
+JOIN "cash_sales" ON "people"."id" = "cash_sales"."customer_id"
+JOIN "products" ON "products"."id" = "cash_sales"."product_id"
+ORDER BY "cash_sales"."datetime" DESC;
