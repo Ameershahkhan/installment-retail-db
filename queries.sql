@@ -98,3 +98,31 @@ GROUP BY strftime('%y', "datetime")
 ORDER BY "datetime";
 
 
+-- sum of cash sales on a particular month
+SELECT "datetime", SUM("price") AS "total_amount"
+FROM "cash_sales"
+WHERE "datetime" BETWEEN '2026-02-01' AND '2026-02-29';
+
+
+-- sum of cash sales on a particular day
+SELECT "datetime", SUM("price") AS "total_amount"
+FROM "cash_sales"
+WHERE "datetime" = '2026-02-14';
+
+
+
+-- sum of cash sales on a particular year
+SELECT "datetime", SUM("price") AS "total_amount"
+FROM "cash_sales"
+WHERE ("datetime" BETWEEN '2026-01-01' AND '2026-12-31') 
+  AND "status" != 'returned';
+
+-- sum of cash sales group by per month for a particular year
+
+SELECT "datetime", SUM("price") AS "total_amount"
+FROM "cash_sales"
+WHERE ("datetime" BETWEEN '2026-01-01' AND '2026-12-31')
+  AND "status" != 'returned'
+GROUP BY strftime('%m', "datetime")
+ORDER BY "datetime";
+
