@@ -4,7 +4,7 @@
 
 -- inserting customer details
 
-INSERT INTO "people" ("first_name", "last_name", "address", "cnin", "phone_number", "phone_number_2")
+INSERT INTO "people" ("first_name", "last_name", "address", "cnic", "phone_number", "phone_number_2")
 VALUES
 ('Zahir Shah', 'Khan', 'Lahore, feroz-wala, street no 20', '35459-5959499-2', '0321453333', '0302220202'),
 ("Ameer Shah", "Khan", 'Lahore, ferozwala, street no 20', '35461-12233333-3', '03290290290', '03210909209');
@@ -49,7 +49,7 @@ VALUES
 
 INSERT INTO "cash_sales" ("customer_id", "product_id", "unit_id", "price", "receiver", "status")
 VALUES
-(2, 1, NULL, 17000, "Ali Shah", "paid");
+(2, 1, NULL, 17000, "Ali Shah", "paid-off");
 
 
 -- a shop owner should be able to create a customer's monthly installment transactions
@@ -126,3 +126,55 @@ WHERE ("datetime" BETWEEN '2026-01-01' AND '2026-12-31')
 GROUP BY strftime('%m', "datetime")
 ORDER BY "datetime";
 
+
+-- a shop owner should be able to view a customer all details
+
+SELECT * FROM "view_customer_summary"
+WHERE "first_name" = 'Bilal' AND "last_name" = 'Ahmad';
+
+-- a shop owner should be able to view the guarantor of a customer's specific account
+
+SELECT * FROM "people" 
+WHERE "id" IN (
+    SELECT "guarantor_id" FROM "view_customer_summary"
+    WHERE "customer_account_id" = 1 AND ("first_name" = 'Bilal' AND "last_name" = 'Ahmad')
+);
+
+-- a shop owner should know the total balance of a customer's specific account
+
+SELECT "first_name", "last_name", "address", "customer_account_id", SUM("price") AS "total_amount", "status"
+FROM "view_customer_summary"
+WHERE ("first_name" = 'Bilal' AND "last_name" = 'Ahmad')
+GROUP BY "customer_account_id" 
+ORDER BY "customer_account_id";
+
+
+-- a shop owner should be able to view the a total paid amount for customer's each account
+
+SELECT "account_id", SUM("amount") AS "total_paid-installments" FROM "installment_transactions"
+WHERE "account_id" IN (
+  SELECT "id" FROM "accounts" 
+  WHERE "customer_id" = (
+    SELECT "id" FROM "people" WHERE "first_name" = 'Bilal' and "last_name" = 'Ahmad'
+  )
+)
+GROUP BY "account_id";
+
+
+-- a shop owner should be able to view the All of the accounts balance info
+
+WITH "account_total" AS (
+  SELECT "accounts"."id" AS "id", SUM("installment_sales"."price") AS "total_balance"
+  FROM "accounts"
+  JOIN "installment_sales" ON "accounts"."id" = "installment_sales"."account_id"
+  GROUP BY "accounts"."id"
+), 
+"total_paid" AS (
+  SELECT "accounts"."id" AS "id", SUM("installment_transactions"."amount") AS "total_installment_paid"
+  FROM "accounts"
+  FULL JOIN "installment_transactions" ON "accounts"."id" = "installment_transactions"."account_id"
+  GROUP BY "accounts"."id"
+)
+SELECT "total_paid"."id" AS "account_id", "total_balance", "total_installment_paid", (COALESCE("total_balance", 0) - COALESCE("total_installment_paid", 0)) AS "remaining_balance"
+FROM "total_paid"
+JOIN "account_total" ON "total_paid"."id" = "account_total"."id";
