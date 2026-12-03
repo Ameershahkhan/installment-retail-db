@@ -193,4 +193,14 @@ LEFT JOIN "total_paid"
   ON "accounts"."id" = "total_paid"."id";
 
 
+-- shop owner should be able to update the status of an account when the balance is paid-off
+
+UPDATE "installment_sales" SET "status" = 'paid-off' 
+WHERE "account_id" = (
+  SELECT "id" FROM "accounts"
+  WHERE "customer_id" = (
+    SELECT "id" FROM "people"
+    WHERE "first_name" = 'Bilal' AND "last_name" = 'Ahmad'
+  )
+);
 
