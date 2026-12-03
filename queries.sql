@@ -161,20 +161,33 @@ WHERE "account_id" IN (
 GROUP BY "account_id";
 
 
--- a shop owner should be able to view the All of the accounts balance info
-
+-- View active installment balance per account while keeping all accounts visible
 WITH "account_total" AS (
-  SELECT "accounts"."id" AS "id", SUM("installment_sales"."price") AS "total_balance"
+  SELECT
+    "accounts"."id" AS "id",
+    COALESCE(SUM("installment_sales"."price"), 0) AS "total_account_balance"
   FROM "accounts"
-  JOIN "installment_sales" ON "accounts"."id" = "installment_sales"."account_id"
+  LEFT JOIN "installment_sales"
+    ON "accounts"."id" = "installment_sales"."account_id"
+   AND "installment_sales"."status" = 'on-installment'
   GROUP BY "accounts"."id"
-), 
+),
 "total_paid" AS (
-  SELECT "accounts"."id" AS "id", SUM("installment_transactions"."amount") AS "total_installment_paid"
+  SELECT
+    "accounts"."id" AS "id",
+    COALESCE(SUM("installment_transactions"."amount"), 0) AS "total_installment_paid"
   FROM "accounts"
-  FULL JOIN "installment_transactions" ON "accounts"."id" = "installment_transactions"."account_id"
+  LEFT JOIN "installment_transactions"
+    ON "accounts"."id" = "installment_transactions"."account_id"
   GROUP BY "accounts"."id"
 )
-SELECT "total_paid"."id" AS "account_id", "total_balance", "total_installment_paid", (COALESCE("total_balance", 0) - COALESCE("total_installment_paid", 0)) AS "remaining_balance"
-FROM "total_paid"
-JOIN "account_total" ON "total_paid"."id" = "account_total"."id";
+SELECT
+  "accounts"."id" AS "account_id",
+  "account_total"."total_account_balance",
+  "total_paid"."total_installment_paid",
+  ("account_total"."total_account_balance" - "total_paid"."total_installment_paid") AS "remaining_balance"
+FROM "accounts"
+LEFT JOIN "account_total"
+  ON "accounts"."id" = "account_total"."id"
+LEFT JOIN "total_paid"
+  ON "accounts"."id" = "total_paid"."id";
