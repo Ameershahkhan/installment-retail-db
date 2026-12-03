@@ -167,7 +167,7 @@ WITH "account_total" AS (
     "accounts"."id" AS "id",
     COALESCE(SUM("installment_sales"."price"), 0) AS "total_account_balance"
   FROM "accounts"
-  LEFT JOIN "installment_sales"
+  JOIN "installment_sales"
     ON "accounts"."id" = "installment_sales"."account_id"
    AND "installment_sales"."status" = 'on-installment'
   GROUP BY "accounts"."id"
@@ -187,7 +187,10 @@ SELECT
   "total_paid"."total_installment_paid",
   ("account_total"."total_account_balance" - "total_paid"."total_installment_paid") AS "remaining_balance"
 FROM "accounts"
-LEFT JOIN "account_total"
+JOIN "account_total"
   ON "accounts"."id" = "account_total"."id"
 LEFT JOIN "total_paid"
   ON "accounts"."id" = "total_paid"."id";
+
+
+
