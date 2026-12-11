@@ -1,5 +1,3 @@
--- people table data
-
 INSERT INTO "people" ("id", "first_name", "last_name", "address", "cnic", "phone_number", "phone_number_2") VALUES
 (1, 'Bilal', 'Ahmad', 'House 14, Street 3, Shadbagh, Lahore', '35202-1122334-1', '0300-4112233', '0321-4112233'),
 (2, 'Tariq', 'Mahmood', 'Plot 8, Block B, Township, Lahore', '35201-2233445-3', '0301-5223344', NULL),
@@ -12,7 +10,6 @@ INSERT INTO "people" ("id", "first_name", "last_name", "address", "cnic", "phone
 (9, 'Danish', 'Malik', 'Plot 19, Johar Town, Lahore', '35201-8899001-5', '0307-3299001', '0323-3299001'),
 (10, 'Kashif', 'butt', 'House 31, Ferozewala, Punjab', NULL, '0308-4300112', NULL);
 
--- -- products table data
 
 INSERT INTO "products" ("id", "title", "description", "brand", "model_number") VALUES
 (1, '70cc Motorcycle', 'Standard commuter motorcycle', 'Atlas Honda', 'CD-70-2026'),
@@ -27,8 +24,6 @@ INSERT INTO "products" ("id", "title", "description", "brand", "model_number") V
 (10, 'Microwave Oven', 'Solo countertop microwave oven', 'Haier', 'HMN-2070');
 
 
--- -- sample data for unit table
-
 INSERT INTO "unit" ("id", "product_id", "engine_number", "chassis_number", "imei_1", "imei_2") VALUES
 (1, 1, 'ENG-CD70-9001', 'CHS-CD70-9001', NULL, NULL),
 (2, 1, 'ENG-CD70-9002', 'CHS-CD70-9002', NULL, NULL),
@@ -41,7 +36,6 @@ INSERT INTO "unit" ("id", "product_id", "engine_number", "chassis_number", "imei
 (9, 4, NULL, NULL, '862222002222001', '862222002222002'),
 (10, 4, NULL, NULL, '862222002222003', '862222002222004');
 
--- sample data for accounts
 
 INSERT INTO "accounts" ("id", "customer_id", "datetime", "installment_date", "advance_payment", "monthly_installment") VALUES
 (1, 1, '2026-01-10', '2026-02-10', 35000, 12000),
@@ -56,21 +50,19 @@ INSERT INTO "accounts" ("id", "customer_id", "datetime", "installment_date", "ad
 (10, 2, '2026-07-20', '2026-08-20', 18000, 7500);
 
 
--- sample data for guarantee table
-
 INSERT INTO "guarantees" ("guarantor_id", "account_id") VALUES
 (2, 1),
 (3, 1),
 (1, 2),
 (4, 3),
 (5, 3),
+(6, 4),
 (7, 5),
+(8, 6),
 (9, 7),
 (10, 8),
-(1, 9);
-
-
--- sample data for the installment_sales table.....
+(1, 9),
+(3, 10);
 
 
 INSERT INTO "installment_sales" ("id", "account_id", "product_id", "unit_id", "price", "status") VALUES
@@ -86,8 +78,6 @@ INSERT INTO "installment_sales" ("id", "account_id", "product_id", "unit_id", "p
 (10, 10, 1, 1, 158000, 'on-installment');
 
 
--- sample data for installment-sales 
-
 INSERT INTO "installment_transactions" ("id", "account_id", "amount", "datetime", "receiver") VALUES
 (1, 1, 12000, '2026-02-10', 'Ali Shah'),
 (2, 1, 12000, '2026-03-11', 'Ali Shah'),
@@ -101,8 +91,6 @@ INSERT INTO "installment_transactions" ("id", "account_id", "amount", "datetime"
 (10, 9, 15000, '2026-07-11', 'Ali Shah');
 
 
--- sample data for cash transactions
-
 INSERT INTO "cash_sales" ("id", "customer_id", "product_id", "unit_id", "price", "datetime", "receiver", "status") VALUES
 (1, 6, 5, NULL, 9000, '2026-02-14', 'Ali Shah', 'paid-off'),
 (2, 6, 5, NULL, 9000, '2026-02-14', 'Ali Shah', 'paid-off'),
@@ -114,3 +102,15 @@ INSERT INTO "cash_sales" ("id", "customer_id", "product_id", "unit_id", "price",
 (8, 4, 6, NULL, 34000, '2026-05-29', 'Ali Shah', 'paid-off'),
 (9, 5, 3, 8, 92000, '2026-06-15', 'Ameer Shah', 'paid-off'),
 (10, 1, 1, 2, 160000, '2026-07-02', 'Ali Shah', 'paid-off');
+
+
+
+-- How you calculate the balance dynamically without storing it:
+SELECT 
+    a.id AS account_id,
+    a.price,
+    COALESCE(SUM(t.amount), 0) AS total_paid,
+    (a.price - COALESCE(SUM(t.amount), 0)) AS remaining_balance
+FROM accounts a
+LEFT JOIN installment_transactions t ON a.id = t.account_id
+WHERE a.id = ?;
