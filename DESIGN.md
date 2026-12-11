@@ -2,8 +2,6 @@
 
 By Ameer Shah Khan
 
-Video overview: <URL HERE>
-
 ## Scope
 
 This database is designed for a local electronics and motorcycle retail shop in Pakistan that sells items both on monthly installments and through direct cash purchases. 
