@@ -113,6 +113,10 @@ Records one-time cash purchases where no credit account or guarantor is needed. 
 
 ### Relationships
 
+The below entity relationship diagram describes the relationships among the entities in the database.
+
+![ER Diagram](diagram.svg)
+
 * **People to Accounts (One-to-Many):** One person can open multiple installment accounts over time, while each account belongs to one customer.
 * **People to Accounts via Guarantees (Many-to-Many):** An installment account can have multiple guarantors, and one person can act as a guarantor for multiple accounts.
 * **Products to Units (One-to-Many):** One generic product model (such as a 70cc motorcycle) corresponds to many individual physical units with unique chassis and engine numbers.
